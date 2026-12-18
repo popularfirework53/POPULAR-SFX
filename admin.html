@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b0b10"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Admin Dashboard | Popular Fireworks</title><meta name="robots" content="noindex"><style>
+:root{--bg:#0b0b10;--sf:#15151d;--sf2:#1d1d28;--bd:#2a2a38;--tx:#f4f4f6;--mu:#9a9aac;--gold:#f5b301;--or:#ff6a1a;--g:linear-gradient(135deg,#ffb300,#ff6a1a);--r:16px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:var(--tx)}a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;border:1px solid var(--bd);background:var(--sf2);font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-1px);border-color:#444}.btn.pri{background:var(--g);border:0;color:#1a1000}.btn.wa{background:#25d366;border:0;color:#04210f}.btn.out{background:transparent}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.top{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px));background:#0b0b10ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.brand{font-weight:800;font-size:18px;letter-spacing:.5px}.brand i{font-style:normal;font-size:11px;font-weight:600;color:#1a1000;background:var(--g);padding:3px 9px;border-radius:20px;margin-left:8px;vertical-align:middle}
+.pill{font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid var(--bd);margin-right:8px}.pill.on{color:#4be38a;border-color:#4be38a55}.pill.off{color:var(--mu)}
+.wrap{max-width:1150px;margin:auto;padding:22px 16px 120px}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:20px}.panel h3{font-size:15px;margin-bottom:4px}.panel p.h{font-size:12px;color:var(--mu);margin-bottom:14px;line-height:1.6}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label.l{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--mu)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:14px;outline:0;font-weight:400}input:focus,select:focus,textarea:focus{border-color:var(--or)}textarea{resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.st{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px}.st b{display:block;font-size:28px}.st span{font-size:12px;color:var(--mu)}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tb input{flex:1;min-width:180px}.tb select{width:auto;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.md{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2b1a10,#15151d);display:flex;align-items:center;justify-content:center;font-size:44px}.md img{width:100%;height:100%;object-fit:cover}
+.chg{position:absolute;left:10px;bottom:10px;background:#000c;backdrop-filter:blur(6px);font-size:12px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer}.chg:hover{background:var(--or)}
+.bdy{padding:16px;display:flex;flex-direction:column;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vid{border:1px dashed var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--mu)}.vid video{width:100%;max-height:130px;border-radius:8px;background:#000}
+.vr{display:flex;gap:8px;flex-wrap:wrap}.sm{padding:8px 12px;font-size:12px;border-radius:9px}.dg{color:#ff7b7b;border-color:#5a2a2a}
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#101018f2;backdrop-filter:blur(10px);border-top:1px solid var(--bd)}
+.dirty{font-size:13px;color:var(--mu)}.dirty.y{color:var(--gold)}.btn[disabled]{opacity:.5;pointer-events:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:9;display:none;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;max-width:90%}
+</style></head><body>
+<div class="top"><div class="brand"><span class="grad">POPULAR</span> FIREWORKS<i>ADMIN</i></div><div><span class="pill off" id="pill">Not connected</span><button class="btn sm" id="gear">GitHub Settings</button></div></div>
+<div class="wrap">
+<div class="panel" id="cfg"><h3>GitHub Connection</h3><p class="h">Enter your repository details and access token once. They are saved only in this browser. Token needs <b>Contents: Read and write</b> permission for this repository.</p>
+<div class="f"><label class="l">GitHub username<input id="o" placeholder="e.g. popularfirework53"></label><label class="l">Repository name<input id="r" placeholder="e.g. popular-fireworks-sfx"></label><label class="l">Branch<input id="b" placeholder="main"></label><label class="l">Access token<input id="t" type="password" placeholder="github_pat_..."></label></div>
+<div style="margin-top:16px"><button class="btn pri" id="conn">Connect &amp; Load Catalogue</button></div></div>
+<div id="app" hidden>
+<div class="stats"><div class="st"><b id="s1">0</b><span>Total items</span></div><div class="st"><b id="s2">0</b><span>Categories</span></div><div class="st"><b id="s3">0</b><span>With video</span></div></div>
+<div class="panel"><h3>Website Details</h3><p class="h">These appear on your public page. Separate categories with commas.</p>
+<div class="f"><label class="l">WhatsApp / Call number (10 digit)<input id="ph" inputmode="numeric" placeholder="7049153000"></label><label class="l">Categories<input id="cs" placeholder="Entry, Sfx Fire Work"></label></div></div>
+<div class="tb"><input id="sq" placeholder="Search items..."><select id="fc"></select><button class="btn pri" id="add">+ Add New Item</button></div>
+<div class="grid" id="grid"></div></div></div>
+<div class="sb"><span class="dirty" id="dirty">Not connected</span><button class="btn pri" id="save" disabled>Save &amp; Publish</button></div>
+<div id="toast"></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},S=null,sha="",cfg={},dirty=false,fcat="All";
+try{cfg=JSON.parse(localStorage.getItem("pfcfg")||"{}")}catch(e){}
+$("o").value=cfg.o||"";$("r").value=cfg.r||"";$("b").value=cfg.b||"main";$("t").value=cfg.t||"";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t,bad){var m=$("toast");m.textContent=t;m.style.display="block";m.style.background=bad?"#5a1d1d":"#12351f";m.style.border="1px solid "+(bad?"#a33":"#2a7a4a");clearTimeout(m._t);m._t=setTimeout(function(){m.style.display="none"},bad?6000:3000)}
+function mark(d){dirty=d;$("dirty").textContent=d?"You have unsaved changes":"All changes saved";$("dirty").className="dirty"+(d?" y":"");$("save").disabled=!d}
+function gh(p,m,b){return fetch("https://api.github.com/repos/"+cfg.o+"/"+cfg.r+"/contents/"+p+(m==="GET"?"?ref="+cfg.b+"&t="+Date.now():""),{method:m,headers:{Authorization:"Bearer "+cfg.t,Accept:"application/vnd.github+json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||r.status);return j})})}
+function stats(){$("s1").textContent=S.items.length;$("s2").textContent=S.cats.length;$("s3").textContent=S.items.filter(function(i){return i.v||i._vf}).length}
+function render(){$("app").hidden=false;$("ph").value=S.phone||"";$("cs").value=S.cats.join(", ");stats();
+$("fc").innerHTML=["All"].concat(S.cats).map(function(c){return"<option"+(c===fcat?" selected":"")+">"+esc(c)+"</option>"}).join("");
+var q=$("sq").value.toLowerCase(),h="";
+S.items.forEach(function(it,ix){if(fcat!=="All"&&it.c!==fcat)return;if(q&&(it.n+" "+it.d).toLowerCase().indexOf(q)<0)return;
+var im=it._pi||it.i,vs=it._vu||it.v;
+h+='<div class="card"><div class="md">'+(im?'<img src="'+esc(im)+'" alt="">':"&#10024;")+'<label class="chg">'+(im?"Change photo":"Upload photo")+'<input type="file" accept="image/*" data-f="'+ix+'" hidden></label></div><div class="bdy">'+
+'<label class="l">Item name<input data-k="n" data-x="'+ix+'" value="'+esc(it.n)+'"></label>'+
+'<div class="two"><label class="l">Category<select data-k="c" data-x="'+ix+'">'+S.cats.map(function(c){return"<option"+(c===it.c?" selected":"")+">"+esc(c)+"</option>"}).join("")+'</select></label><label class="l">Rate (&#8377;)<input data-k="p" data-x="'+ix+'" value="'+esc(it.p)+'" inputmode="numeric" placeholder="e.g. 5000"></label></div>'+
+'<div class="two"><label class="l">Rate unit<input data-k="u" data-x="'+ix+'" value="'+esc(it.u)+'" placeholder="per piece"></label><span></span></div>'+
+'<label class="l">Description<textarea rows="2" data-k="d" data-x="'+ix+'" placeholder="Short description for customers">'+esc(it.d)+'</textarea></label>'+
+'<div class="vid"><b style="color:var(--tx);font-size:12px">Video</b>'+(vs?'<video src="'+esc(vs)+'" controls preload="metadata" playsinline></video>':"<span>No video added</span>")+'<div class="vr"><label class="btn sm">'+(vs?"Replace video":"Upload video")+'<input type="file" accept="video/*" data-vf="'+ix+'" hidden></label>'+(vs?'<button class="btn sm dg" data-dv="'+ix+'">Remove video</button>':"")+'</div></div>'+
+'<button class="btn sm dg" data-d="'+ix+'">Delete item</button></div></div>'});
+$("grid").innerHTML=h||'<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--mu)">No items found</div>'}
+function load(quiet){toast("Connecting...");gh("catalogue.json","GET").then(function(j){sha=j.sha;S=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,"")))));$("pill").textContent="Connected: "+cfg.r;$("pill").className="pill on";$("cfg").hidden=true;mark(false);render();toast("Catalogue loaded")}).catch(function(e){$("cfg").hidden=false;toast("Connection failed: "+e.message,1)})}
+$("conn").onclick=function(){cfg={o:$("o").value.trim(),r:$("r").value.trim(),b:$("b").value.trim()||"main",t:$("t").value.trim()};localStorage.setItem("pfcfg",JSON.stringify(cfg));load()};
+$("gear").onclick=function(){$("cfg").hidden=!$("cfg").hidden};
+if(cfg.o&&cfg.r&&cfg.t)load();
+$("ph").oninput=function(){S.phone=this.value.replace(/\D/g,"").slice(-10);mark(true)};
+$("cs").onchange=function(){S.cats=this.value.split(",").map(function(x){return x.trim()}).filter(Boolean);mark(true);render()};
+$("sq").oninput=render;$("fc").onchange=function(){fcat=this.value;render()};
+$("add").onclick=function(){S.items.unshift({id:Math.random().toString(36).slice(2,8),n:"New Item",c:S.cats[0]||"",d:"",p:"",u:"per piece",i:"",v:""});mark(true);fcat="All";$("sq").value="";render();window.scrollTo({top:$("grid").offsetTop-80,behavior:"smooth"})};
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset.k!==undefined&&t.tagName!=="SELECT"){S.items[t.dataset.x][t.dataset.k]=t.value;mark(true)}});
+document.addEventListener("click",function(e){var t=e.target;if(t.dataset.d!==undefined&&confirm("Delete this item?")){S.items.splice(+t.dataset.d,1);mark(true);render()}
+if(t.dataset.dv!==undefined){var it=S.items[t.dataset.dv];it.v="";delete it._vf;delete it._vu;mark(true);render()}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.k==="c"&&t.tagName==="SELECT"){S.items[t.dataset.x].c=t.value;mark(true)}
+if(t.dataset.f!==undefined&&t.files[0]){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*s;cv.height=im.height*s;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);var u=cv.toDataURL("image/jpeg",.88),it=S.items[t.dataset.f];it._pi=u;it._pf=u.split(",")[1];mark(true);render()};im.src=r.result};r.readAsDataURL(t.files[0])}
+if(t.dataset.vf!==undefined&&t.files[0]){var f=t.files[0];if(f.size>50e6){toast("Video is larger than 50 MB. Please compress it first.",1);return}var r2=new FileReader();r2.onload=function(){var it=S.items[t.dataset.vf];it._vf=r2.result.split(",")[1];it._ve=(f.name.split(".").pop()||"mp4").toLowerCase();it._vu=URL.createObjectURL(f);mark(true);render()};r2.readAsDataURL(f)}});
+$("save").onclick=async function(){if(!S)return;var b=$("save");b.disabled=true;b.textContent="Publishing...";try{
+for(var it of S.items){var id=it.id||(it.id=Math.random().toString(36).slice(2,8));
+if(it._pf){var p="media/"+id+"-"+Date.now()+".jpg";await gh(p,"PUT",{message:"Add photo",content:it._pf,branch:cfg.b});it.i=p;delete it._pf;delete it._pi}
+if(it._vf){var p2="media/"+id+"-"+Date.now()+"."+it._ve;await gh(p2,"PUT",{message:"Add video",content:it._vf,branch:cfg.b});it.v=p2;delete it._vf;delete it._vu}}
+var clean=JSON.parse(JSON.stringify(S,function(k,v){return k[0]==="_"?undefined:v}));
+var j=await gh("catalogue.json","PUT",{message:"Update catalogue",content:btoa(unescape(encodeURIComponent(JSON.stringify(clean,null,1)))),sha:sha,branch:cfg.b});
+sha=j.content.sha;mark(false);render();toast("Published. Live on your website in 1-2 minutes.")}catch(e){mark(true);toast("Save failed: "+e.message,1)}b.textContent="Save & Publish"};
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+})();
+</script></body></html>

@@ -1,0 +1,92 @@
+{
+ "title": "Fireworks & SFX Services",
+ "phone": "7049153000",
+ "cats": [
+  "Entry",
+  "Sfx Fire Work",
+  "Fog & Haze",
+  "Confetti & Snow"
+ ],
+ "items": [
+  {
+   "n": "Padmavati Entry",
+   "c": "Entry",
+   "d": "",
+   "p": "",
+   "u": "per entry",
+   "i": "media/i1.jpg",
+   "id": "i1",
+   "v": ""
+  },
+  {
+   "n": "Couple Entry, Fog Matka & Pyro",
+   "c": "Entry",
+   "d": "",
+   "p": "",
+   "u": "per entry",
+   "i": "media/i2.jpg",
+   "id": "i2",
+   "v": ""
+  },
+  {
+   "n": "Bride Entry",
+   "c": "Entry",
+   "d": "",
+   "p": "",
+   "u": "per entry",
+   "i": "media/i3.jpg",
+   "id": "i3",
+   "v": ""
+  },
+  {
+   "n": "Co2 LED Jet Machine",
+   "c": "Sfx Fire Work",
+   "d": "",
+   "p": "",
+   "u": "per piece",
+   "i": "media/i4.jpg",
+   "id": "i4",
+   "v": ""
+  },
+  {
+   "n": "Fire Machine",
+   "c": "Sfx Fire Work",
+   "d": "",
+   "p": "",
+   "u": "per piece",
+   "i": "media/i5.jpg",
+   "id": "i5",
+   "v": ""
+  },
+  {
+   "n": "Co2 Paper",
+   "c": "Sfx Fire Work",
+   "d": "",
+   "p": "",
+   "u": "per piece",
+   "i": "media/i6.jpg",
+   "id": "i6",
+   "v": ""
+  },
+  {
+   "n": "Mines Work",
+   "c": "Sfx Fire Work",
+   "d": "",
+   "p": "",
+   "u": "per piece",
+   "i": "media/i7.jpg",
+   "id": "i7",
+   "v": ""
+  },
+  {
+   "n": "Firework Back Stage",
+   "c": "Sfx Fire Work",
+   "d": "Stage ke peeche fireworks",
+   "p": "",
+   "u": "per show",
+   "i": "",
+   "id": "i8",
+   "v": ""
+  }
+ ]
+}
